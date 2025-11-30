@@ -1,0 +1,33 @@
+{% include 'user/includes/header.html' %}
+{% load static %}
+
+
+<!---HEADER----------------------------------------------------------------------------------------------------->
+<!----HEADER-------------------------------------------------------------------------------------------------------------->
+<!-----HEADER------------------------------------------------------------------------------------------------------------->
+<header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+  
+      <a href="{% url 'home' %}" class="logo d-flex align-items-center me-auto me-xl-0">
+        <!-- Optional logo image -->
+        <!-- <img src="{% static 'assets/img/logo.webp' %}" alt="Yes Computer ET Logo"> -->
+        <svg class="my-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> ...svg icon... </svg>
+        <h1 class="sitename">Yes Computer ET</h1>
+      </a>
+  
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="{% url 'home' %}" class="{% if active_page == 'home' %}active{% endif %}">Home</a></li>
+          <li><a href="{% url 'product_list' %}" class="{% if active_page == 'products' %}active{% endif %}">Products</a></li>
+
+          <li><a href="{% url 'maintenance' %}" class="{% if active_page == 'maintenance' %}active{% endif %}">Maintenance</a></li>
+          <li><a href="{% url 'home' %}">Tutorials</a></li>
+          <li><a href="{% url 'contact' %}" class="{% if active_page == 'contact' %}active{% endif %}">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+  
+      <a class="btn-getstarted" href="{% url 'home' %}">Call US</a>
+    </div>
+  </header>
+  

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  {% load static %}
+  <title>YES COMPUTER ET</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  {% include "admin_login/include/head.html" %}
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="header fixed-top d-flex align-items-center">
+
+    <div class="d-flex align-items-center justify-content-between">
+      <a href="{% url 'admin_dashboard' %}" class="logo d-flex align-items-center">
+        <img src="{% static 'admin_login/assets/img/logo.png' %}" alt="">
+        <span class="d-none d-lg-block">YES COMPUTER ET</span>
+      </a>
+      <i class="bi bi-list toggle-sidebar-btn"></i>
+    </div><!-- End Logo -->
+    <nav class="ms-auto">
+      <ul>
+        <li class="nav-item dropdown pe-3">
+          <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+            <img src="{% static 'admin_login/assets/img/profile-img.jpg' %}" alt="Profile" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;">
+            <span class="d-none d-md-block dropdown-toggle ps-2">{{ user.username }}</span>
+          </a><!-- End Profile Image Icon -->
+
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+            <li class="dropdown-header">
+              <h6>{{ user.username }} is {{ user.role }}</h6>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="users-profile.html">
+                <i class="bi bi-person"></i>
+                <span>My Profile</span>
+              </a>
+            </li>
+            <li>
+              <hr class="dropdown-divider">
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center" href="{% url 'admin_logout' %}">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Sign Out</span>
+              </a>
+            </li>
+          </ul><!-- End Profile Dropdown Items -->
+        </li><!-- End Profile Nav -->
+      </ul>
+    </nav><!-- End Icons Navigation -->
+
+  </header><!-- End Header -->
+
+  <!-- ======= Sidebar ======= -->
+  <aside id="sidebar" class="sidebar">
+
+    <ul class="sidebar-nav" id="sidebar-nav">
+
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'admin_dashboard' %}">
+          <i class="bi bi-house"></i>
+          <span>Dashboard</span>
+        </a>
+      </li><!-- End Dashboard Nav -->
+
+      {% if user.role == 'admin' %}
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'register_user' %}">
+          <i class="bi bi-person-plus"></i>
+          <span>Register User</span>
+        </a>
+      </li><!-- End Register User Page Nav -->
+      {% endif %}
+      
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'list_users' %}">
+          <i class="bi bi-person-lines-fill"></i>
+          <span>View User</span>
+        </a>
+      </li><!-- End View User Page Nav -->
+
+      {% if user.role == 'admin' %}
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'add_product' %}">
+          <i class="bi bi-plus-circle"></i>
+          <span>Add Product</span>
+        </a>
+      </li><!-- End Add Product Page Nav -->
+      {% endif %}
+
+      <li class="nav-item">
+        <a class="nav-link" href="{% url 'products' %}">
+          <i class="bi bi-box"></i>
+          <span>View Product</span>
+        </a>
+      </li><!-- End View Product Page Nav -->
+
+    </ul>
+  </aside><!-- End Sidebar -->
+
+</body>
+</html>

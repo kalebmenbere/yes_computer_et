@@ -1,0 +1,164 @@
+{% include "admin_login/include/navbar.html" %}
+{% include "includes/messaging.html" %}
+
+<main id="main" class="main">
+    <div class="pagetitle">
+        <h1>Edit User</h1>
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'list_users' %}">User List</a></li>
+                <li class="breadcrumb-item active">Edit User</li>
+            </ol>
+        </nav>
+    </div>
+
+    <section class="section my-4">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <h4 class="card-title mb-4 text-primary fw-bold">
+              <i class="bi bi-person-lines-fill me-2"></i>Update User Details
+            </h4>
+      
+            <form method="post" onsubmit="return validateForm()" novalidate>
+              {% csrf_token %}
+              
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="first_name" class="form-label fw-semibold">First Name</label>
+                  <input type="text" class="form-control" id="first_name" name="first_name" value="{{ user.first_name }}">
+                </div>
+                <div class="col-md-6">
+                  <label for="last_name" class="form-label fw-semibold">Last Name</label>
+                  <input type="text" class="form-control" id="last_name" name="last_name" value="{{ user.last_name }}">
+                </div>
+              </div>
+      
+              <div class="mb-3">
+                <label for="username" class="form-label fw-semibold">Username <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="username" name="username" value="{{ user.username }}" required>
+              </div>
+      
+              <div class="mb-3">
+                <label for="email" class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+                <input type="email" class="form-control" id="email" name="email" value="{{ user.email }}" required>
+              </div>
+      
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="phone" class="form-label fw-semibold">Phone <span class="text-danger">*</span></label>
+                  <input type="number" class="form-control" id="phone" name="phone" value="{{ user.phone }}" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="phone2" class="form-label fw-semibold">Phone 2</label>
+                  <input type="number" class="form-control" id="phone2" name="phone2" value="{{ user.phone2 }}">
+                </div>
+              </div>
+      
+              <div class="mb-3">
+                <label for="role" class="form-label fw-semibold">Role</label>
+                <select id="role" class="form-select" name="role">
+                  <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Admin</option>
+                  <option value="cashier" {% if user.role == 'cashier' %}selected{% endif %}>Cashier</option>
+                </select>
+              </div>
+      
+              <div class="form-check mb-4">
+                <input type="checkbox" class="form-check-input" id="is_activated" name="is_activated" {% if user.is_activated %}checked{% endif %}>
+                <label class="form-check-label fw-semibold" for="is_activated">Activated</label>
+              </div>
+      
+              <div class="d-flex gap-3">
+                <button type="submit" class="btn btn-primary px-4">
+                  <i class="bi bi-pencil-square me-2"></i> Update User
+                </button>
+                <a href="{% url 'list_users' %}" class="btn btn-outline-secondary px-4">
+                  <i class="bi bi-x-circle me-2"></i> Cancel
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+      
+</main>
+
+<script>
+function validateForm() {
+  const toastContainer = document.querySelector('.toast-container');
+  toastContainer.innerHTML = ''; // Clear previous toasts
+
+  function showToast(message, bgClass = 'bg-danger') {
+    const toastEl = document.createElement('div');
+    toastEl.className = `toast align-items-center text-white border-0 ${bgClass}`;
+    toastEl.setAttribute('role', 'alert');
+    toastEl.setAttribute('aria-live', 'assertive');
+    toastEl.setAttribute('aria-atomic', 'true');
+    toastEl.innerHTML = `
+      <div class="d-flex">
+        <div class="toast-body">${message}</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    `;
+    toastContainer.appendChild(toastEl);
+    new bootstrap.Toast(toastEl).show();
+  }
+
+  const username = document.getElementById("username").value.trim();
+  const firstName = document.getElementById("first_name").value.trim();
+  const lastName = document.getElementById("last_name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const phone2 = document.getElementById("phone2").value.trim();
+  const password = document.getElementById("password") ? document.getElementById("password").value : null;
+  const confirmPassword = document.getElementById("confirm_password") ? document.getElementById("confirm_password").value : null;
+  const roleSelected = document.getElementById("role").value;
+
+  let errors = [];
+
+  // Check required fields are NOT empty
+  if (!username) errors.push("Username is required.");
+  if (!firstName) errors.push("First Name is required.");
+  if (!lastName) errors.push("Last Name is required.");
+  if (!email) errors.push("Email is required.");
+  if (!phone && !phone2) errors.push("Phone 1 and Phone 2 are required.");
+  else if (!phone) errors.push("Phone 1 is required.");
+  else if (!phone2) errors.push("Phone 2 is required.");
+
+  if (password !== null || confirmPassword !== null) {
+    if (!password && !confirmPassword) errors.push("Password and Confirm Password are required.");
+    else if (!password) errors.push("Password is required.");
+    else if (!confirmPassword) errors.push("Confirm Password is required.");
+    if (password !== confirmPassword) errors.push("Passwords do not match.");
+  }
+
+  if (!roleSelected) errors.push("Role selection is required.");
+
+  const phonePrefixes = ['09', '07', '2519', '2517'];
+  const isValidPhone = phonePrefixes.some(prefix => phone.startsWith(prefix)) && /^\d+$/.test(phone);
+  const isValidPhone2 = phonePrefixes.some(prefix => phone2.startsWith(prefix)) && /^\d+$/.test(phone2);
+
+  if (!isValidPhone) errors.push("Phone 1 must start with 09, 07, 2519, or 2517 and contain only numbers.");
+  if (!isValidPhone2) errors.push("Phone 2 must start with 09, 07, 2519, or 2517 and contain only numbers.");
+
+  if (firstName && lastName && firstName.toLowerCase() === lastName.toLowerCase()) {
+    errors.push("First name and last name cannot be the same.");
+  }
+  if (phone && phone2 && phone === phone2) {
+    errors.push("Phone 1 and Phone 2 cannot be the same.");
+  }
+
+  if (errors.length > 0) {
+    errors.forEach(err => showToast(err));
+    return false; // Prevent form submission if any errors (including empty fields)
+  }
+
+  return true; // All validations passed, allow form submission
+}
+
+  </script>
+  
+  
+
+{% include "admin_login/include/script.html" %}
+{% include "admin_login/include/footer.html" %}

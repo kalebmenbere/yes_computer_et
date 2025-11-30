@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+
+  <title>YES COMPUTER ET</title>
+
+
+  {% include 'user/includes/navbar.html' %}
+
+
+</head>
+
+
+<body class="services-page">
+
+
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title">
+      <div class="breadcrumbs">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#"><i class="bi bi-house"></i> Home</a></li>
+            <li class="breadcrumb-item active current">Products</li>
+          </ol>
+        </nav>
+      </div>
+
+      <div class="title-wrapper">
+        <h1>Browse Products</h1>
+      </div>
+    </div><!-- End Page Title -->
+
+    <style>
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .card-hover {
+        transition: all 0.3s ease-in-out;
+      }
+
+      .card-hover img {
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .card-hover:hover img {
+        transform: scale(1.05);
+      }
+
+      .btn-outline-primary {
+        transition: all 0.3s ease;
+      }
+
+      .btn-outline-primary:hover {
+        color: #fff;
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+      }
+    </style>
+
+    <section id="products" class="section py-5">
+      <div class="container" data-aos="fade-up">
+
+        <!-- Tabs Navigation -->
+        <ul class="nav nav-tabs justify-content-center mb-4" id="productTabs" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#all" type="button"
+              role="tab">All</button>
+          </li>
+          {% for cat in categories %}
+          <li class="nav-item" role="presentation">
+            <button class="nav-link {% if active_category == cat %}active{% endif %}"
+                    id="{{ cat }}-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#{{ cat }}"
+                    type="button"
+                    role="tab">
+              {{ cat|capfirst }}
+            </button>
+          </li>
+        {% endfor %}
+        </ul>
+
+        <!-- Tabs Content -->
+        <div class="tab-content" id="productTabsContent">
+
+          <!-- All Products -->
+          <div class="tab-pane fade show active" id="all" role="tabpanel">
+            <div class="row gy-4">
+              {% for product in products %}
+              <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="department-card">
+                  <div class="department-image">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}"
+                      style="height: 200px; object-fit: cover;">
+                    {% else %}
+                    <img src="{% static 'img/default-product.png' %}" class="card-img-top" alt="No Image"
+                      style="height: 200px; object-fit: cover;">
+                    {% endif %}
+                  </div>
+                  <div class="department-content">
+                    <div class="department-icon">
+                      <i class="fas fa-box"></i>
+                    </div>
+
+                    <h3><b>{{ product.category|capfirst }}</b></h3>
+
+                    <h3 class="fw-semibold">{{ product.name }}</h3>
+
+                    <!-- Always show -->
+                    <p><strong>Brand:</strong> {{ product.brand }}</p>
+                    <p><strong>Condition:</strong> {{ product.condition }}</p>
+
+                    <!-- Laptop -->
+                    {% if product.category == 'laptops' %}
+                    <p><strong>Processor:</strong> {{ product.laptop_processor }}</p>
+                    <p><strong>Storage:</strong> {{ product.laptop_storage }}</p>
+                    <p><strong>RAM:</strong> {{ product.laptop_ram }}</p>
+                    <p><strong>Screen Size:</strong> {{ product.screen_size }}</p>
+                    {% endif %}
+
+                    <!-- Desktop -->
+                    {% if product.category == 'desktops' %}
+                    <p><strong>Model:</strong> {{ product.desktop_model }}</p>
+                    <p><strong>Processor:</strong> {{ product.desktop_processor }}</p>
+                    <p><strong>Storage:</strong> {{ product.desktop_storage }}</p>
+                    <p><strong>RAM:</strong> {{ product.desktop_ram }}</p>
+                    <p><strong>Monitor:</strong> {{ product.monitor }}</p>
+                    {% endif %}
+
+                    <!-- Projector -->
+                    {% if product.category == 'projectors' %}
+                    <p><strong>Model:</strong> {{ product.projector_model }}</p>
+                    {% endif %}
+
+                    <!-- Printer -->
+                    {% if product.category == 'printers' %}
+                    <p><strong>Model:</strong> {{ product.printer_model }}</p>
+                    <p><strong>Function:</strong> {{ product.printer_function }}</p>
+                    {% endif %}
+
+                    <!-- Scanner -->
+                    {% if product.category == 'scanners' %}
+                    <p><strong>Model:</strong> {{ product.scanner_model }}</p>
+                    <p><strong>Function:</strong> {{ product.scanner_function }}</p>
+                    {% endif %}
+
+                    <!-- Accessory -->
+                    {% if product.category == 'accessories' %}
+                    <p><strong>Model:</strong> {{ product.accessary_model }}</p>
+                    <p><strong>Function:</strong> {{ product.accessory_function }}</p>
+                    {% endif %}
+
+                    <a href="{% url 'product_detail_user' product.id %}" class="btn-learn-more">
+                      <span>View Details</span>
+                      <i class="fas fa-arrow-right"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              {% empty %}
+              <p class="text-center text-muted">No products found.</p>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Category Specific Tabs -->
+          {% for cat in categories %}
+          <div class="tab-pane fade" id="{{ cat }}" role="tabpanel">
+            <div class="row gy-4">
+              {% for product in products %}
+              {% if product.category == cat %}
+              <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                <div class="department-card">
+                  <div class="department-image">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}"
+                      style="height: 200px; object-fit: cover;">
+                    {% else %}
+                    <img src="{% static 'img/default-product.png' %}" class="card-img-top" alt="No Image"
+                      style="height: 200px; object-fit: cover;">
+                    {% endif %}
+                  </div>
+                  <div class="department-content">
+                    <div class="department-icon">
+                      <i class="fas fa-box"></i>
+                    </div>
+
+                    <h3><b>{{ product.category|capfirst }}</b></h3>
+
+                    <h3 class="fw-semibold">{{ product.name }}</h3>
+
+                    <!-- Always show -->
+                    <p><strong>Brand:</strong> {{ product.brand }}</p>
+                    <p><strong>Condition:</strong> {{ product.condition }}</p>
+
+                    <!-- Laptop -->
+                    {% if product.category == 'laptops' %}
+                    <p><strong>Processor:</strong> {{ product.laptop_processor }}</p>
+                    <p><strong>Storage:</strong> {{ product.laptop_storage }}</p>
+                    <p><strong>RAM:</strong> {{ product.laptop_ram }}</p>
+                    <p><strong>Screen Size:</strong> {{ product.screen_size }}</p>
+                    {% endif %}
+
+                    <!-- Desktop -->
+                    {% if product.category == 'desktops' %}
+                    <p><strong>Model:</strong> {{ product.desktop_model }}</p>
+                    <p><strong>Processor:</strong> {{ product.desktop_processor }}</p>
+                    <p><strong>Storage:</strong> {{ product.desktop_storage }}</p>
+                    <p><strong>RAM:</strong> {{ product.desktop_ram }}</p>
+                    <p><strong>Monitor:</strong> {{ product.monitor }}</p>
+                    {% endif %}
+
+                    <!-- Projector -->
+                    {% if product.category == 'projectors' %}
+                    <p><strong>Model:</strong> {{ product.projector_model }}</p>
+                    {% endif %}
+
+                    <!-- Printer -->
+                    {% if product.category == 'printers' %}
+                    <p><strong>Model:</strong> {{ product.printer_model }}</p>
+                    <p><strong>Function:</strong> {{ product.printer_function }}</p>
+                    {% endif %}
+
+                    <!-- Scanner -->
+                    {% if product.category == 'scanners' %}
+                    <p><strong>Model:</strong> {{ product.scanner_model }}</p>
+                    <p><strong>Function:</strong> {{ product.scanner_function }}</p>
+                    {% endif %}
+
+                    <!-- Accessory -->
+                    {% if product.category == 'accessories' %}
+                    <p><strong>Model:</strong> {{ product.accessary_model }}</p>
+                    <p><strong>Function:</strong> {{ product.accessory_function }}</p>
+                    {% endif %}
+
+                    <a href="{% url 'product_detail_user' product.id %}"  class="btn-learn-more">
+                      <span>View Details</span>
+                      <i class="fas fa-arrow-right"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              {% endif %}
+              {% empty %}
+              <p class="text-center text-muted">No products found in this category.</p>
+              {% endfor %}
+            </div>
+          </div>
+          {% endfor %}
+
+        </div>
+      </div>
+    </section>
+    <!-- In your base.html or template header -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 800,
+        easing: 'ease-in-out',
+        once: true,
+      });
+    </script>
+
+
+    <style>
+      .service-card {
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        height: 100%;
+      }
+
+      .service-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 123, 255, 0.15);
+      }
+
+      .service-image-top {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s ease;
+      }
+
+      .service-card:hover .service-image-top {
+        transform: scale(1.05);
+      }
+
+      .service-content {
+        padding: 1.5rem;
+      }
+
+      .service-content h3 {
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: #343a40;
+      }
+
+      .service-content p {
+        color: #666;
+      }
+
+      .service-features {
+        list-style: none;
+        padding-left: 0;
+        margin: 1rem 0;
+      }
+
+      .service-features li {
+        color: #444;
+        margin-bottom: 0.5rem;
+      }
+
+      .service-features i {
+        color: #198754;
+        margin-right: 0.5rem;
+      }
+
+      .service-btn {
+        display: inline-block;
+        color: #0d6efd;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.2s ease;
+      }
+
+      .service-btn:hover {
+        color: #0a58ca;
+        text-decoration: underline;
+      }
+    </style>
+
+    <!-- Call To Action Section -->
+    <section id="call-to-action" class="call-to-action section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="emergency-alert" data-aos="zoom-in" data-aos-delay="500">
+          <div class="row align-items-center">
+            <div class="col-lg-8">
+              <div class="emergency-content">
+                <div class="emergency-icon">
+                  <i class="bi bi-telephone-fill"></i>
+                </div>
+                <div class="emergency-text">
+                  <h4>YES COMPUTER ET</h4>
+                  <p>Holeta Town, Infront of Menaheriya, Oromia, Ethiopia.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 text-end">
+              <a href="tel:911" class="emergency-btn">
+                <i class="bi bi-telephone-fill"></i>
+                Call Us (+251) 976 957 649
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Call To Action Section -->
+  </main>
+
+  {% include 'user/includes/footer.html'%}
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  {% include 'user/includes/script.html'%}
+</body>
+
+</html>

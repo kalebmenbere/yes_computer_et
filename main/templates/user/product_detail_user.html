@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+  <title>{{ product.name }} | YES COMPUTER ET</title>
+  {% include 'user/includes/navbar.html' %}
+</head>
+
+<body>
+
+  <main class="main">
+    <!-- Page Title -->
+    <div class="page-title">
+      <div class="breadcrumbs">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}"><i class="bi bi-house"></i> Home</a></li>
+            <li class="breadcrumb-item active current"><a href="{% url 'product_list' %}">Products</a></li>
+            <li class="breadcrumb-item active current">Product Detail</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+    <!-- Product Detail Header -->
+    <section class="py-5 bg-white">
+      <div class="container">
+        <h2 class="text-center fw-bold mb-5">{{ product.name }}</h2>
+        <div class="row align-items-center">
+          <!-- Image Section -->
+          <div class="col-md-6 mb-4">
+            <div class="image-container position-relative overflow-hidden rounded-4 shadow-sm">
+              {% if product.image %}
+              <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid w-100 product-img">
+              {% else %}
+              <img src="{% static 'img/default-product.png' %}" alt="No Image" class="img-fluid product-img">
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Details Section -->
+          <div class="col-md-6">
+            <div class="px-3">
+              <h3 class="text-primary fw-bold mb-3" style="font-size: 1.75rem;">
+                {{ product.category|capfirst }}
+              </h3>
+              <p class="fw-semibold"><i class="bi bi-laptop icon-hover me-2"></i>Brand: {{ product.brand }}</p>
+              
+              
+              {% if product.category == 'laptops' %}
+                <p><i class="bi bi-cpu icon-hover me-2"></i><b>Processor:</b> {{ product.laptop_processor }}</p>
+                <p><i class="bi bi-hdd icon-hover me-2"></i><b>Storage:</b> {{ product.laptop_storage }}</p>
+                <p><i class="bi bi-memory icon-hover me-2"></i><b>RAM:</b> {{ product.laptop_ram }}</p>
+                <p><i class="bi bi-tv icon-hover me-2"></i><b>Screen Size:</b> {{ product.screen_size }}</p>
+              {% elif product.category == 'desktops' %}
+                <p><i class="bi bi-pc icon-hover me-2"></i><b>Model:</b> {{ product.desktop_model }}</p>
+                <p><i class="bi bi-cpu icon-hover me-2"></i><b>Processor:</b> {{ product.desktop_processor }}</p>
+                <p><i class="bi bi-hdd icon-hover me-2"></i><b>Storage:</b> {{ product.desktop_storage }}</p>
+                <p><i class="bi bi-memory icon-hover me-2"></i><b>RAM:</b> {{ product.desktop_ram }}</p>
+                <p><i class="bi bi-tv icon-hover me-2"></i><b>Monitor:</b> {{ product.monitor }}</p>
+              {% elif product.category == 'projectors' %}
+                <p><i class="bi bi-display icon-hover me-2"></i><b>Model:</b> {{ product.projector_model }}</p>
+              {% elif product.category == 'printers' %}
+                <p><i class="bi bi-printer-fill icon-hover me-2"></i><b>Model:</b> {{ product.printer_model }}</p>
+                <p><i class="bi bi-gear icon-hover me-2"></i><b>Function:</b> {{ product.printer_function }}</p>
+              {% elif product.category == 'scanners' %}
+                <p><i class="bi bi-scissors icon-hover me-2"></i><b>Model:</b> {{ product.scanner_model }}</p>
+                <p><i class="bi bi-gear icon-hover me-2"></i><b>Function:</b> {{ product.scanner_function }}</p>
+              {% elif product.category == 'accessories' %}
+                <p><i class="bi bi-usb-mini icon-hover me-2"></i><b>Model:</b> {{ product.accessary_model }}</p>
+                <p><i class="bi bi-gear icon-hover me-2"></i><b>Function:</b> {{ product.accessory_function }}</p>
+              {% endif %}
+              <p class="fw-semibold"><i class="bi bi-info-circle icon-hover me-2"></i>Condition: {{ product.condition|capfirst }}</p>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <style>
+ .product-img {
+    transition: transform 0.4s ease-in-out;
+    border-radius: 1rem;
+  }
+
+  .image-container:hover .product-img {
+    transform: scale(1.05);
+  }
+
+  .icon-hover {
+    font-size: 1.5rem;
+    color: #007bff;
+    transition: all 0.3s ease;
+  }
+
+  .icon-hover:hover {
+    color: #0d6efd;
+    transform: scale(1.2);
+  }
+
+  .fw-semibold {
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+
+  .text-muted {
+    font-weight: 600;
+    font-size: 1.2rem;
+  }
+      
+    </style>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+
+
+
+
+    <!-- Back Button -->
+    <div class="text-center mt-4">
+      <a href="{% url 'product_list' %}" class="btn btn-outline-primary">← Back to Products</a>
+    </div>
+
+    <!-- Call To Action Section -->
+    <section id="call-to-action" class="call-to-action section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="emergency-alert" data-aos="zoom-in" data-aos-delay="500">
+          <div class="row align-items-center">
+            <div class="col-lg-8">
+              <div class="emergency-content">
+                <div class="emergency-icon">
+                  <i class="bi bi-telephone-fill"></i>
+                </div>
+                <div class="emergency-text">
+                  <h4>YES COMPUTER ET</h4>
+                  <p>Holeta Town, Infront of Menaheriya, Oromia, Ethiopia.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 text-end">
+              <a href="tel:911" class="emergency-btn">
+                <i class="bi bi-telephone-fill"></i>
+                Call Us (+251) 976 957 649
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Call To Action Section -->
+  </main>
+
+  {% include 'user/includes/footer.html' %}
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+  <div id="preloader"></div>
+  {% include 'user/includes/script.html' %}
+</body>
+
+</html>

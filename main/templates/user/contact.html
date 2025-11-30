@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+
+  <title>YES COMPUTER ET</title>
+
+
+  {% include 'user/includes/navbar.html' %}
+  {% include 'user/includes/header.html' %}
+
+</head>
+
+<body class="index-page">
+
+
+  <main class="main">
+    <!-- Page Title -->
+    <div class="page-title">
+      <div class="breadcrumbs">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}"><i class="bi bi-house"></i> Home</a></li>
+            <li class="breadcrumb-item active current"><a href="{% url 'contact' %}">Contact</li>
+          </ol>
+        </nav>
+      </div>
+
+      <div class="title-wrapper">
+        <h1>Contact</h1>
+        <p>Call Us and order product</p>
+      </div>
+    </div><!-- End Page Title -->
+
+
+
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section bg-white text-black py-5">
+      <div class="container">
+
+        <!-- Full-width Map -->
+        <div class="map-container mb-5">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d659.2264149940141!2d38.4978242!3d9.0666806!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164c7b005c0499ab%3A0x11e88e7816d1385f!2sYes%20Computer%20ET!5e1!3m2!1sen!2set!4v1753889478770!5m2!1sen!2set" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        
+        </div>
+          <div class="text-center mb-4">
+          <h2 class="fw-bold text-uppercase">Contact Information</h2>
+          <p class="text-muted">Feel free to reach out to us for any inquiries or support!</p>
+        </div>
+
+        <!-- Contact Cards -->
+        <div class="row g-4 mb-5">
+          <div class="col-md-6 col-lg-3">
+            <div class="card h-100 bg-secondary text-white border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-pin-map-fill display-6 mb-3"></i>
+                <h5 class="card-title">Our Location</h5>
+                <p class="card-text">Holeta Town, Infront of Menaheriya, Oromia, Ethiopia.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="card h-100 bg-secondary text-white border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-envelope-open display-6 mb-3"></i>
+                <h5 class="card-title">Email Us</h5>
+                <p class="card-text">yescomputeret@gmail.com</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="card h-100 bg-secondary text-white border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-telephone-fill display-6 mb-3"></i>
+                <h5 class="card-title">Call Us</h5>
+                <p class="card-text">+251 976 957 649</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="card h-100 bg-secondary text-white border-0 shadow-sm">
+              <div class="card-body text-center">
+                <i class="bi bi-clock-history display-6 mb-3"></i>
+                <h5 class="card-title">Working Hours</h5>
+                <p class="card-text">Monday - Saturday: 1AM - 12PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Links -->
+        <div class="text-center mb-5">
+          <h5>Follow Us</h5>
+          <div class="d-flex justify-content-center gap-3 mt-3">
+            <a href="#" class="text-white fs-4"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-white fs-4"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="text-white fs-4"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-white fs-4"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="text-white fs-4"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Photos Section -->
+        <div>
+          <h4 class="mb-4">Photos of Our Place</h4>
+          <div>
+            <h4 class="mb-4 text-white">Photos of Our Place</h4>
+            <div>
+
+              <!-- Image 1 -->
+              <div>
+                <img src="{% static 'img/1.jpg' %}" class="img-fluid rounded shadow" alt="Photo 1"
+                  data-bs-toggle="modal" data-bs-target="#modal1" style="cursor: pointer;">
+              </div>
+
+              <!-- Image 2 -->
+              <div>
+                <img src="{% static 'img/p1.jpg' %}" class="img-fluid rounded shadow" alt="Panoramic Photo"
+                  data-bs-toggle="modal" data-bs-target="#modal2" style="cursor: pointer;">
+              </div>
+
+              <!-- Image 3 -->
+              <div>
+                <img src="{% static 'img/p2.jpg' %}" class="img-fluid rounded shadow" alt="Panoramic Photo"
+                  data-bs-toggle="modal" data-bs-target="#modal3" style="cursor: pointer;">
+              </div>
+
+
+            </div>
+          </div>
+
+
+          <!-- Modal Template -->
+          <div class="modal fade" id="modal1" tabindex="-1">
+            <div class="modal-dialog modal-fullscreen">
+              <div class="modal-content bg-dark">
+                <div class="modal-header border-0">
+                  <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body d-flex align-items-center justify-content-center">
+                  <img src="{% static 'img/1.jpg' %}" class="img-fluid rounded shadow">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal fade" id="modal2" tabindex="-1">
+            <div class="modal-dialog modal-fullscreen">
+              <div class="modal-content bg-dark">
+                <div class="modal-header border-0">
+                  <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body d-flex align-items-center justify-content-center">
+                  <img src="{% static 'img/p1.jpg' %}" class="img-fluid rounded shadow">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal fade" id="modal3" tabindex="-1">
+            <div class="modal-dialog modal-fullscreen">
+              <div class="modal-content bg-dark">
+                <div class="modal-header border-0">
+                  <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body d-flex align-items-center justify-content-center">
+                  <img src="{% static 'img/p2.jpg' %}" class="img-fluid rounded shadow">
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+
+      </div>
+    </section>
+
+    {% include 'user/includes/footer.html'%}
+
+    <!-- Scroll Top -->
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+    
+    <!-- Preloader -->
+    <div id="preloader"></div>
+    
+    {% include 'user/includes/script.html'%}
+    
+    </body>
+    
+    </html>

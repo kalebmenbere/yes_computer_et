@@ -1,0 +1,205 @@
+{% include "admin_login/include/navbar.html" %}
+{% include "includes/messaging.html" %}
+
+<main id="main" class="main">
+
+  <div class="pagetitle">
+    <h1>Edit Product</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'products' %}">Product List</a></li>
+        <li class="breadcrumb-item active">Edit Product</li>
+      </ol>
+    </nav>
+  </div>
+
+  <section class="section">
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <h4 class="card-title text-primary mb-4">
+          <i class="bi bi-pencil-square me-2"></i> Update Product Details
+        </h4>
+  
+        <form method="POST" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+  
+          <!-- Category (readonly) -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold"><i class="bi bi-tags-fill me-1"></i> Category</label>
+            <input type="text" class="form-control bg-light border-0" value="{{ product.get_category_display }}" readonly>
+          </div>
+  
+          <!-- Brand -->
+          <div class="mb-4">
+            <label for="brand" class="form-label"><i class="bi bi-tag-fill me-1"></i> Brand</label>
+            <input type="text" class="form-control" id="brand" name="brand"
+                   value="{{ product.brand|default_if_none:'' }}" placeholder="e.g. Dell, HP">
+          </div>
+  
+          <!-- Condition -->
+          <div class="mb-4">
+            <label for="condition" class="form-label"><i class="bi bi-tools me-1"></i> Condition</label>
+            <select class="form-select" id="condition" name="condition" required>
+              <option value="new" {% if product.condition == 'new' %}selected{% endif %}>New</option>
+              <option value="slightly_used" {% if product.condition == 'slightly_used' %}selected{% endif %}>Slightly Used</option>
+            </select>
+          </div>
+  
+          <!-- Featured checkbox -->
+          <div class="form-check mb-4 d-flex align-items-center">
+            <input class="form-check-input me-2" type="checkbox" id="featured" name="featured"
+                   {% if product.featured %}checked{% endif %}
+                   style="width:20px;height:20px;">
+            <label class="form-check-label fw-bold fs-5 text-primary" for="featured" style="cursor:pointer;">
+              Featured <i class="bi bi-info-circle-fill ms-1" title="Show this product on the landing page"></i>
+            </label>
+          </div>
+  
+          <!-- Image -->
+          <div class="mb-4">
+            <label for="image" class="form-label"><i class="bi bi-image me-1"></i> Product Image</label><br>
+            {% if product.image %}
+              <img src="{{ product.image.url }}" alt="Product Image"
+                   class="rounded border mb-2" style="max-width:200px;max-height:150px;">
+            {% endif %}
+            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+          </div>
+  
+          <!-- Description -->
+          <div class="mb-4">
+            <label for="description" class="form-label"><i class="bi bi-card-text me-1"></i> Description</label>
+            <textarea class="form-control" id="description" name="description" rows="3"
+                      placeholder="Write a short product description...">{{ product.description }}</textarea>
+          </div>
+  
+          {# ---------- CATEGORY‑SPECIFIC FIELDS ---------- #}
+  
+          {% if product.category == 'printers' %}
+            <div class="row g-3 mb-4 p-3 border rounded bg-light">
+              <h5 class="text-primary mb-3"><i class="bi bi-printer-fill me-1"></i> Printer Details</h5>
+              <div class="col-md-6">
+                <label for="printer_model" class="form-label fw-semibold">Model</label>
+                <input type="text" class="form-control" id="printer_model" name="printer_model"
+                       value="{{ product.printer_model|default_if_none:'' }}">
+              </div>
+              <div class="col-md-6">
+                <label for="printer_function" class="form-label fw-semibold">Function</label>
+                <input type="text" class="form-control" id="printer_function" name="printer_function"
+                       value="{{ product.printer_function|default_if_none:'' }}">
+              </div>
+            </div>
+  
+          {% elif product.category == 'laptops' %}
+            <div class="row g-3 mb-4 p-3 border rounded bg-light">
+              <h5 class="text-primary mb-3"><i class="bi bi-laptop-fill me-1"></i> Laptop Specifications</h5>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Processor</label>
+                <input class="form-control" name="laptop_processor"
+                       value="{{ product.laptop_processor|default_if_none:'' }}" placeholder="Intel Core i7">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Storage</label>
+                <input class="form-control" name="laptop_storage"
+                       value="{{ product.laptop_storage|default_if_none:'' }}" placeholder="512GB SSD">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">RAM</label>
+                <input class="form-control" name="laptop_ram"
+                       value="{{ product.laptop_ram|default_if_none:'' }}" placeholder="16GB">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Screen Size</label>
+                <input class="form-control" name="screen_size"
+                       value="{{ product.screen_size|default_if_none:'' }}" placeholder="15.6 inch">
+              </div>
+            </div>
+  
+          {% elif product.category == 'desktops' %}
+            <div class="row g-3 mb-4 p-3 border rounded bg-light">
+              <h5 class="text-primary mb-3"><i class="bi bi-pc-display-horizontal me-1"></i> Desktop Specifications</h5>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Model</label>
+                <input class="form-control" name="desktop_model"
+                       value="{{ product.desktop_model|default_if_none:'' }}" placeholder="OptiPlex 7080">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Processor</label>
+                <input class="form-control" name="desktop_processor"
+                       value="{{ product.desktop_processor|default_if_none:'' }}" placeholder="Intel Core i5">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Storage</label>
+                <input class="form-control" name="desktop_storage"
+                       value="{{ product.desktop_storage|default_if_none:'' }}" placeholder="1TB HDD">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">RAM</label>
+                <input class="form-control" name="desktop_ram"
+                       value="{{ product.desktop_ram|default_if_none:'' }}" placeholder="8GB">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold">Monitor</label>
+                <input class="form-control" name="monitor"
+                       value="{{ product.monitor|default_if_none:'' }}" placeholder="24‑inch LED">
+              </div>
+            </div>
+  
+          {% elif product.category == 'projectors' %}
+            <div class="mb-4 p-3 border rounded bg-light">
+              <h5 class="text-primary mb-3"><i class="bi bi-projector-fill me-1"></i> Projector Details</h5>
+              <label class="form-label fw-semibold">Model</label>
+              <input class="form-control" name="projector_model"
+                     value="{{ product.projector_model|default_if_none:'' }}" placeholder="Epson EX3260">
+            </div>
+  
+          {% elif product.category == 'scanners' %}
+            <div class="row g-3 mb-4 p-3 border rounded bg-light">
+              <h5 class="text-primary mb-3"><i class="bi bi-scissors me-1"></i> Scanner Details</h5>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Model</label>
+                <input class="form-control" name="scanner_model"
+                       value="{{ product.scanner_model|default_if_none:'' }}" placeholder="Canon LiDE 400">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Function</label>
+                <input class="form-control" name="scanner_function"
+                       value="{{ product.scanner_function|default_if_none:'' }}" placeholder="Flatbed / Document">
+              </div>
+            </div>
+  
+          {% elif product.category == 'accessories' %}
+            <div class="row g-3 mb-4 p-3 border rounded bg-light">
+              <h5 class="text-primary mb-3"><i class="bi bi-headset me-1"></i> Accessory Details</h5>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Model</label>
+                <input class="form-control" name="accessary_model"
+                       value="{{ product.accessary_model|default_if_none:'' }}" placeholder="Logitech G435">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Function</label>
+                <input class="form-control" name="accessory_function"
+                       value="{{ product.accessory_function|default_if_none:'' }}" placeholder="Gaming Headset">
+              </div>
+            </div>
+          {% endif %}
+  
+          <!-- Action Buttons -->
+          <div class="d-grid gap-2 mt-4">
+            <button type="submit" class="btn btn-success btn-lg">
+              <i class="bi bi-save me-1"></i> Save Changes
+            </button>
+            <a href="{% url 'products' %}" class="btn btn-outline-secondary btn-lg">
+              <i class="bi bi-arrow-return-left me-1"></i> Cancel
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+  
+
+</main>
+
+{% include "admin_login/include/script.html" %}
+{% include "admin_login/include/footer.html" %}

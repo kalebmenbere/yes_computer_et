@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+
+  <title>YES COMPUTER ET</title>
+
+
+ {% include 'user/includes/navbar.html' %}
+
+
+</head>
+
+<body class="index-page">
+
+
+  <main class="main">
+
+
+
+<!-----Hero Section------------------------------------------------------------------------------------------------------------->
+<!--------Hero Section---------------------------------------------------------------------------------------------------------->
+<!------------Hero Section------------------------------------------------------------------------------------------------------>
+<section id="hero" class="hero section dark-background">
+  <div class="container-fluid p-0">
+    <div class="hero-wrapper">
+      <div class="hero-image">
+        <img src="{% static 'img/homee.jpg' %}" alt="Technology Solutions" class="img-fluid">
+      </div>
+
+      <div class="hero-content">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-7 col-md-10" data-aos="fade-right" data-aos-delay="100">
+              <div class="content-box">
+                <span class="badge-accent" data-aos="fade-up" data-aos-delay="150">Visit us at Holeta Town, Infront of Menaheriya, Oromia, Ethiopia.</span>
+                <h1 data-aos="fade-up" data-aos-delay="200">Sales, Maintenance & Tutorials in One Place</h1>
+                <p data-aos="fade-up" data-aos-delay="250">We accept Payment both in Cash and online payment Awash, CBE, TeleBirr etc</p>
+
+                <div class="cta-group" data-aos="fade-up" data-aos-delay="300">
+                  <a href="{% url 'product_list' %}" class="btn btn-primary">Browse Products</a>
+                  <a href="{% url 'home' %}" class="btn btn-outline">Maintenance Services</a>
+                </div>
+
+                <div class="info-badges" data-aos="fade-up" data-aos-delay="350">
+                  <div class="badge-item">
+                    <i class="bi bi-telephone-fill"></i>
+                    <div class="badge-content">
+                      <span>Customer Support</span>
+                      <strong>+251 912 345 678</strong>
+                    </div>
+                  </div>
+                  <div class="badge-item">
+                    <i class="bi bi-clock-fill"></i>
+                    <div class="badge-content">
+                      <span>Working Hours</span>
+                      <strong>Mon-Sat: 2AM - 12AM</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="features-wrapper">
+            <div class="row gy-4">
+
+              <div class="col-lg-4">
+                <div class="feature-item" data-aos="fade-up" data-aos-delay="300">
+                  <div class="feature-icon">
+                    <i class="bi bi-laptop-fill"></i>
+                  </div>
+                  <div class="feature-text">
+                    <h3>Product Sales</h3>
+                    <p>New and Used Computers, printers, projectors, and more — all in one place.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="feature-item" data-aos="fade-up" data-aos-delay="500">
+                  <div class="feature-icon">
+                    <i class="bi bi-tools"></i>
+                  </div>
+                  <div class="feature-text">
+                    <h3>Maintenance</h3>
+                    <p>Fast and reliable maintenance for all types of tech products.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <div class="feature-item" data-aos="fade-up" data-aos-delay="550">
+                  <div class="feature-icon">
+                    <i class="bi bi-mortarboard-fill"></i>
+                  </div>
+                  <div class="feature-text">
+                    <h3>Tech Tutorials</h3>
+                    <p>Learn how to use, fix, and maintain your tech with easy-to-follow guides.</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-------Featured Products Section--------------------------------------------------------------------------------------------------------->
+<!-----Featured Products Section----------------------------------------------------------------------------------------------------------->
+<!----Featured Products Section------------------------------------------------------------------------------------------------------------>
+
+<section id="featured-products" class="featured-departments section">
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2 class="fw-bold text-primary">Featured Products</h2>
+  </div>
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row gy-4">
+
+      {% for product in featured_products %}
+        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="department-card">
+            <div class="department-image">
+              <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid">
+            </div>
+            <div class="department-content">
+              <div class="department-icon">
+                <i class="fas fa-box"></i>
+              </div>
+             
+              <h3><b>{{ product.category|capfirst }}</b></h3>
+
+              <h3 class="fw-semibold">{{ product.name }}</h3>
+
+              <!-- Always show -->
+              <p><strong>Brand:</strong> {{ product.brand }}</p>
+              <p><strong>Condition:</strong> {{ product.condition }}</p>
+
+              <!-- Laptop -->
+              {% if product.category == 'laptops' %}
+                <p><strong>Processor:</strong> {{ product.laptop_processor }}</p>
+                <p><strong>Storage:</strong> {{ product.laptop_storage }}</p>
+                <p><strong>RAM:</strong> {{ product.laptop_ram }}</p>
+                <p><strong>Screen Size:</strong> {{ product.screen_size }}</p>
+              {% endif %}
+
+              <!-- Desktop -->
+              {% if product.category == 'desktops' %}
+                <p><strong>Model:</strong> {{ product.desktop_model }}</p>
+                <p><strong>Processor:</strong> {{ product.desktop_processor }}</p>
+                <p><strong>Storage:</strong> {{ product.desktop_storage }}</p>
+                <p><strong>RAM:</strong> {{ product.desktop_ram }}</p>
+                <p><strong>Monitor:</strong> {{ product.monitor }}</p>
+              {% endif %}
+
+              <!-- Projector -->
+              {% if product.category == 'projectors' %}
+                <p><strong>Model:</strong> {{ product.projector_model }}</p>
+              {% endif %}
+
+              <!-- Printer -->
+              {% if product.category == 'printers' %}
+                <p><strong>Model:</strong> {{ product.printer_model }}</p>
+                <p><strong>Function:</strong> {{ product.printer_function }}</p>
+              {% endif %}
+
+              <!-- Scanner -->
+              {% if product.category == 'scanners' %}
+                <p><strong>Model:</strong> {{ product.scanner_model }}</p>
+                <p><strong>Function:</strong> {{ product.scanner_function }}</p>
+              {% endif %}
+
+              <!-- Accessory -->
+              {% if product.category == 'accessories' %}
+                <p><strong>Model:</strong> {{ product.accessary_model }}</p>
+                <p><strong>Function:</strong> {{ product.accessory_function }}</p>
+              {% endif %}
+
+              <a href="{% url 'product_detail_user' product.id %}" class="btn-learn-more">
+                <span>View Details</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-center text-muted">No featured products found.</p>
+      {% endfor %}
+    </div>
+
+    <!-- View All Button -->
+    <div class="row mt-4">
+      <div class="col text-center">
+        <a href="{% url 'product_list' %}" class="btn btn-outline-secondary btn-lg">View All Products</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 💡 Styling Based on Featured Department Cards -->
+<style>
+  .department-content h3:first-of-type {
+      margin-bottom: 0.4rem; /* reduce space below the category heading */
+    }
+
+    .department-content h3.fw-semibold {
+      margin-top: 0rem; /* remove space above product name */
+      margin-bottom: 0.5rem;
+    }
+
+    .department-content p {
+      margin-bottom: 0.3rem; /* reduce vertical spacing between <p> tags */
+    }
+
+  .department-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .department-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(0, 123, 255, 0.15);
+  }
+
+  .department-image img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .department-card:hover .department-image img {
+    transform: scale(1.05);
+  }
+
+  .department-content {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .department-icon {
+    font-size: 1.6rem;
+    color: #0d6efd;
+    margin-bottom: 0.5rem;
+  }
+
+  .department-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: #343a40;
+  }
+
+  .department-content p {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 0.4rem;
+  }
+
+  .btn-learn-more {
+    display: inline-flex;
+    align-items: center;
+    color: #0d6efd;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    margin-top: auto;
+  }
+
+  .btn-learn-more:hover {
+    color: #0a58ca;
+    text-decoration: underline;
+  }
+
+  .btn-learn-more i {
+    margin-left: 0.4rem;
+    font-size: 0.9rem;
+  }
+</style>
+
+
+<!------------------------------------------------------------------------------------------------------------->
+
+
+<!-- Maintenance Services Section -->
+
+
+<section id="maintenance-services" class="featured-services section light-background">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Our Maintenance Services</h2>
+    <p>Professional maintenance for all your essential devices — fast, reliable, and affordable.</p>
+  </div>
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row gy-4">
+
+      <!-- Laptop Maintenance -->
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-card">
+          <img src="{% static 'img/services/laptop.jpg' %}" alt="Laptop Maintenance" class="service-image-top">
+          <div class="service-content">
+            <h3><i class="fas fa-laptop-code me-2 text-primary"></i>Laptop Maintenance</h3>
+            <p>Diagnose and fix laptop issues from software to hardware.</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check-circle"></i>HardWare Maintenance (Board)</li>
+              <li><i class="fas fa-check-circle"></i>Battery & Charger Issues</li>
+              <li><i class="fas fa-check-circle"></i>System Cleanup & Upgrade</li>
+              <li><i class="fas fa-check-circle"></i>Bios Problem </li>
+              <li><i class="fas fa-check-circle"></i>Software Installation (Windows and Software)</li>
+            </ul>
+            <a href="{% url 'home' %}" class="service-btn">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop Maintenance -->
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-card">
+          <img src="{% static 'img/services/desktop.jpg' %}" alt="Desktop Maintenance" class="service-image-top">
+          <div class="service-content">
+            <h3><i class="fas fa-desktop me-2 text-primary"></i>Desktop Maintenance</h3>
+            <p>Upgrade, clean, and repair desktop components.</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check-circle"></i>RAM & Storage Upgrade</li>
+              <li><i class="fas fa-check-circle"></i>Motherboard & CPU Maintenance</li>
+              <li><i class="fas fa-check-circle"></i>System Cleanup & Upgrade</li>
+              <li><i class="fas fa-check-circle"></i>Bios Problem</li>
+              <li><i class="fas fa-check-circle"></i>Software Installation (Windows and Software)</li>
+            </ul>
+            <a href="{% url 'home' %}" class="service-btn">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Printer Maintenance -->
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
+        <div class="service-card">
+          <img src="{% static 'img/services/printer.jpg' %}" alt="Printer Maintenance" class="service-image-top">
+          <div class="service-content">
+            <h3><i class="fas fa-print me-2 text-primary"></i>Printer Maintenance</h3>
+            <p>Expert printer servicing for all types and brands.</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check-circle"></i>Full HardWare Maintenance and Service</li>
+              <li><i class="fas fa-check-circle"></i>Ink & Toner ReFill</li>
+  
+            </ul>
+            <a href="{% url 'home' %}" class="service-btn">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scanner Maintenance -->
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="500">
+        <div class="service-card">
+          <img src="{% static 'img/services/scanner.jpg' %}" alt="Scanner Maintenance" class="service-image-top">
+          <div class="service-content">
+            <h3><i class="fas fa-barcode me-2 text-primary"></i>Scanner Maintenance</h3>
+            <p>Maintain scanning quality and hardware functionality.</p>
+            <ul class="service-features">
+              <li><i class="fas fa-check-circle"></i>Full HardWare Maintenance </li>
+            </ul>
+            <a href="{% url 'home' %}" class="service-btn">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <style>
+    .service-card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      height: 100%;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 123, 255, 0.15);
+    }
+
+    .service-image-top {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover .service-image-top {
+      transform: scale(1.05);
+    }
+
+    .service-content {
+      padding: 1.5rem;
+    }
+
+    .service-content h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #343a40;
+    }
+
+    .service-content p {
+      color: #666;
+    }
+
+    .service-features {
+      list-style: none;
+      padding-left: 0;
+      margin: 1rem 0;
+    }
+
+    .service-features li {
+      color: #444;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-features i {
+      color: #198754;
+      margin-right: 0.5rem;
+    }
+
+    .service-btn {
+      display: inline-block;
+      color: #0d6efd;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .service-btn:hover {
+      color: #0a58ca;
+      text-decoration: underline;
+    }
+  </style>
+</section>
+
+
+   
+
+
+
+
+    <!-- Call To Action Section -->
+    <section id="call-to-action" class="call-to-action section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="emergency-alert" data-aos="zoom-in" data-aos-delay="500">
+          <div class="row align-items-center">
+            <div class="col-lg-8">
+              <div class="emergency-content">
+                <div class="emergency-icon">
+                  <i class="bi bi-telephone-fill"></i>
+                </div>
+                <div class="emergency-text">
+                  <h4>YES COMPUTER ET</h4>
+                  <p>Holeta Town, Infront of Menaheriya, Oromia, Ethiopia.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 text-end">
+              <a href="tel:911" class="emergency-btn">
+                <i class="bi bi-telephone-fill"></i>
+                Call Us (+251) 976 957 649
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Call To Action Section -->
+
+
+  </main>
+
+  {% include 'user/includes/footer.html'%}
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+{% include 'user/includes/script.html'%}
+
+</body>
+
+</html>

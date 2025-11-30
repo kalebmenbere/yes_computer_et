@@ -1,0 +1,88 @@
+{% include "admin_login/include/navbar.html" %}
+
+<main id="main" class="main">
+    <div class="pagetitle">
+        <h1>User List</h1>
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}">Home</a></li>
+                <li class="breadcrumb-item">User List</li>
+            </ol>
+        </nav>
+    </div>
+
+    <section class="section">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+      
+            <!-- Flash messages -->
+            {% if messages %}
+              {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                  {{ message }}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              {% endfor %}
+            {% endif %}
+      
+            <h5 class="card-title fw-bold text-primary mb-4">
+              <i class="bi bi-people-fill me-2"></i> User Management
+            </h5>
+      
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead class="table-light">
+                  <tr>
+                    <th><i class="bi bi-person-circle me-1"></i>Username</th>
+                    <th><i class="bi bi-envelope-fill me-1"></i>Email</th>
+                    <th><i class="bi bi-award-fill me-1"></i>Role</th>
+                    <th><i class="bi bi-telephone-fill me-1"></i>Phone</th>
+                    <th><i class="bi bi-telephone me-1"></i>Phone 2</th>
+                    <th><i class="bi bi-check2-circle me-1"></i>Status</th>
+                    <th><i class="bi bi-tools me-1"></i>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for user in users %}
+                    <tr>
+                      <td>{{ user.username }}</td>
+                      <td>{{ user.email }}</td>
+                      <td>
+                        <span class="badge bg-secondary">{{ user.get_role_display }}</span>
+                      </td>
+                      <td>{{ user.phone }}</td>
+                      <td>{{ user.phone2 }}</td>
+                      <td>
+                        {% if user.is_activated %}
+                          <span class="badge bg-success">Active</span>
+                        {% else %}
+                          <span class="badge bg-danger">Inactive</span>
+                        {% endif %}
+                      </td>
+                      <td>
+                        <a href="{% url 'edit_user' user.id %}" class="btn btn-sm btn-outline-warning">
+                          <i class="bi bi-pencil-fill"></i> Edit
+                        </a>
+                      </td>
+                    </tr>
+                  {% empty %}
+                    <tr>
+                      <td colspan="7" class="text-center text-muted">No users found.</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+      
+</main>
+
+<a href="#" class="back-to-top d-flex align-items-center justify-content-center">
+    <i class="bi bi-arrow-up-short"></i>
+</a>
+
+{% include "admin_login/include/script.html" %}
+{% include "admin_login/include/footer.html" %}
